@@ -1,0 +1,246 @@
+/* ===== ROOT & PODSTAWOWE STYLE ===== */
+^contentpage {
+    background-color: #F8FAF5; /* Jasny miêtowy/szary */
+}
+
+^navigationpage {
+    bar-background-color: #0E7490; /* Ciemny turkus/morski */
+    bar-text-color: #115E59; /* Ciemna zieleñ, by tekst by³ widoczny */
+}
+
+^label {
+    font-family: OpenSansRegular;
+}
+
+^entry {
+    background-color: #FFFFFF;
+    border-color: #9CA3AF;
+    margin-bottom: 5;
+}
+
+^button {
+    font-family: OpenSansSemibold;
+    border-radius: 12;
+}
+
+.main-page {
+    background-color: #F0FDF4; /* Delikatna zieleñ */
+}
+
+/* ===== TYTU£Y I NAG£ÓWKI ===== */
+.main-title {
+    font-size: 32;
+    font-attributes: bold;
+    text-align: center;
+    color: #115E59; /* Ciemna zieleñ */
+    margin-bottom: 10;
+}
+
+.subtitle {
+    font-size: 16;
+    text-align: center;
+    color: #4B5563; /* Ciemny szary */
+    margin-bottom: 20;
+}
+
+.section-title {
+    font-size: 20;
+    font-attributes: bold;
+    color: #0F766E; /* G³êboki morski */
+    margin-bottom: 10;
+}
+
+/* ===== PRZYCISKI ===== */
+.button-primary {
+    background-color: #0D9488; /* Turkusowy */
+    color: white;
+    font-size: 16;
+    padding: 15;
+}
+
+#AddClassButton {
+    margin-bottom: 20;
+    background-color: #059669; /* Szmaragdowy */
+}
+
+#AddStudentButton {
+    background-color: #0891B2; /* G³êboki cyjan */
+    margin-top: 10;
+}
+
+#SaveButton {
+    background-color: #111827; /* Grafitowy/Czarny */
+    font-size: 18;
+    padding: 15;
+}
+
+.button-icon {
+    background-color: #E2E8F0; /* Szaroniebieski */
+    color: #0F172A;
+    font-size: 14;
+    border-radius: 8;
+    padding: 8;
+    margin: 2;
+}
+
+.button-draw {
+    background-color: #3B82F6; /* Niebieski dla przycisku Losuj na kartach klas */
+    color: white;
+    font-size: 14;
+    border-radius: 8;
+    padding: 8;
+    margin: 2;
+}
+
+.button-danger {
+    background-color: #DC2626; 
+    color: white;
+}
+
+.button-draw-main {
+    background-color: #0EA5E9; 
+    color: white;
+    font-size: 24;
+    font-attributes: bold;
+    border-radius: 20;
+    padding: 20;
+    height-request: 80;
+}
+
+#DrawButton {
+    margin-top: 20;
+    margin-bottom: 30;
+    background-color: #0284C7; 
+    color: #ffffff;
+    border-radius: 40;
+}
+
+/* ===== KARTY (FRAMES) ===== */
+^frame {
+    border-color: transparent;
+    has-shadow: true;
+    corner-radius: 16;
+    padding: 15;
+    margin: 5;
+}
+
+.class-card {
+    background-color: #FFFFFF;
+    margin-bottom: 15;
+}
+
+.editor-card {
+    background-color: #FFFFFF;
+    border-color: #14B8A6;
+    padding: 20;
+}
+
+.student-item-card {
+    background-color: #FFFFFF;
+    border-color: #E5E7EB;
+    padding: 12;
+    margin-bottom: 8;
+}
+
+/* Karta z info klasy i numerkiem */
+.info-card {
+    background-color: #0F766E;
+    padding: 20;
+    corner-radius: 15;
+}
+
+/* Karta z wygranym uczniem */
+.result-card {
+    background-color: #0EA5E9;
+    padding: 25;
+    border-color: #0284C7;
+    corner-radius: 15;
+}
+
+/* ===== ETYKIETY W KARTACH KLAS ===== */
+.class-name {
+    font-size: 22;
+    font-attributes: bold;
+    color: #1F2937;
+    vertical-text-alignment: center;
+}
+
+.student-count {
+    font-size: 14;
+    color: #6B7280;
+    margin-top: 2;
+}
+
+/* ===== EDYTOR UCZNIÓW ===== */
+.entry-field {
+    background-color: #F8FAFC;
+    color: #000000;
+    placeholder-color: #475569; /* Du¿o ciemniejszy szary ¿eby by³o widaæ go wyraŸnie */
+    font-size: 16;
+}
+
+.student-number {
+    font-size: 18;
+    font-attributes: bold;
+    color: #0F766E;
+    width: 40;
+    vertical-text-alignment: center;
+}
+
+.student-name {
+    font-size: 16;
+    color: #334155;
+    vertical-text-alignment: center;
+}
+
+/* ===== STRONA LOSOWANIA ===== */
+.class-info-title {
+    font-size: 24;
+    font-attributes: bold;
+    color: white;
+    text-align: center;
+}
+
+.result-label {
+    font-size: 18;
+    color: white;
+    text-align: center;
+}
+
+.result-name {
+    font-size: 36;
+    font-attributes: bold;
+    color: white;
+    text-align: center;
+}
+
+.result-number {
+    font-size: 20;
+    color: #CCFBF1;
+    text-align: center;
+    font-attributes: italic;
+}
+
+/* ===== INFORMACJE ===== */
+.info-label {
+    font-size: 16;
+    font-style: italic;
+    color: #64748B;
+    text-align: center;
+    margin: 20;
+}
+
+/* ===== STYLE Z ID ===== */
+#MainTitle {
+    color: #115E59; /* Bardziej intensywny, ciemnozielony kolor tytu³u */
+    font-size: 36;
+}
+
+#NoClassesLabel {
+    color: #EF4444; /* Czerwony b³¹d/brak klas */
+    font-attributes: bold;
+}
+
+#NoStudentsLabel {
+    color: #3B82F6; /* Niebieski ostrze¿enie */
+}

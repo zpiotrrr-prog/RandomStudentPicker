@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="RandomStudentPicker.Views.StudentEditorPage"
+             Title="Edycja Uczniow"
+             StyleClass="main-page">
+
+    <Grid RowDefinitions="Auto,*,Auto" Padding="20" RowSpacing="15">
+        
+        <Frame Grid.Row="0" StyleClass="editor-card">
+            <VerticalStackLayout Spacing="10">
+                <Label Text="Dodaj Ucznia" StyleClass="section-title" />
+                
+                <Entry x:Name="FirstNameEntry"
+                       Placeholder="Imie"
+                       PlaceholderColor="#475569"
+                       TextColor="#000000"
+                       BackgroundColor="#F8FAFC"
+                       StyleClass="entry-field" />
+                
+                <Entry x:Name="LastNameEntry"
+                       Placeholder="Nazwisko"
+                       PlaceholderColor="#475569"
+                       TextColor="#000000"
+                       BackgroundColor="#F8FAFC"
+                       StyleClass="entry-field" />
+                
+                <Label Text="Numer zostanie przypisany automatycznie alfabetycznie wedlug nazwiska."
+                       FontSize="12"
+                       TextColor="Gray"
+                       Margin="0,5,0,0" />
+                
+                <Button x:Name="AddStudentButton"
+                        Text="Dodaj Ucznia"
+                        Clicked="OnAddStudentClicked"
+                        StyleClass="button-primary" />
+            </VerticalStackLayout>
+        </Frame>
+
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Spacing="10">
+                <Label Text="Lista Uczniow" StyleClass="section-title" />
+                
+                <CollectionView x:Name="StudentsCollectionView"
+                              SelectionMode="None">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Frame StyleClass="student-item-card">
+                                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+
+                                    <Label Grid.Column="0"
+                                           StyleClass="student-number">
+                                        <Label.Text>
+                                            <MultiBinding StringFormat="#{0}">
+                                                <Binding Path="Number" />
+                                            </MultiBinding>
+                                        </Label.Text>
+                                    </Label>
+
+                                    <Label Grid.Column="1"
+                                           Text="{Binding FullName}"
+                                           VerticalOptions="Center"
+                                           StyleClass="student-name" />
+
+                                    <Button Grid.Column="2"
+                                            Text="Usun"
+                                            Clicked="OnDeleteStudentClicked"
+                                            CommandParameter="{Binding .}"
+                                            StyleClass="button-icon button-danger" />
+                                </Grid>
+                            </Frame>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+                <Label x:Name="NoStudentsLabel"
+                       Text="Brak uczniow w klasie."
+                       IsVisible="False"
+                       StyleClass="info-label" />
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <Button Grid.Row="2"
+                x:Name="SaveButton"
+                Text="Zapisz"
+                Clicked="OnSaveClicked"
+                StyleClass="button-primary" />
+    </Grid>
+</ContentPage>

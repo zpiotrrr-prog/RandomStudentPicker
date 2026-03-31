@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="RandomStudentPicker.MainPage"
+             Title="System Losowania Uczniow"
+             StyleClass="main-page">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20">
+            <Label x:Name="MainTitle"
+                   Text="System Losowania"
+                   StyleClass="main-title" />
+
+            <Label Text="Wybierz klase lub dodaj nowa"
+                   StyleClass="subtitle" />
+
+            <Button x:Name="AddClassButton"
+                    Text="Dodaj Nowa Klase"
+                    Clicked="OnAddClassClicked"
+                    StyleClass="button-primary" />
+
+            <CollectionView x:Name="ClassesCollectionView"
+                            SelectionMode="None">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame StyleClass="class-card">
+                            <Grid ColumnDefinitions="*,Auto,Auto"
+                                  ColumnSpacing="10"
+                                  RowDefinitions="Auto,Auto">
+                                <Label Grid.Column="0" Grid.Row="0"
+                                       Text="{Binding ClassName}"
+                                       StyleClass="class-name" />
+
+                                <Label Grid.Column="0" Grid.Row="1"
+                                       StyleClass="student-count">
+                                    <Label.Text>
+                                        <MultiBinding StringFormat="Uczniow: {0}">
+                                            <Binding Path="Students.Count" />
+                                        </MultiBinding>
+                                    </Label.Text>
+                                </Label>
+
+                                <Button Grid.Column="1" Grid.Row="0" Grid.RowSpan="2"
+                                        Text="Edytuj"
+                                        Clicked="OnEditClassClicked"
+                                        CommandParameter="{Binding .}"
+                                        StyleClass="button-icon" />
+
+                                <Button Grid.Column="2" Grid.Row="0" Grid.RowSpan="2"
+                                        Text="Losuj"
+                                        Clicked="OnDrawStudentClicked"
+                                        CommandParameter="{Binding .}"
+                                        StyleClass="button-draw" />
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Label x:Name="NoClassesLabel"
+                   Text="Brak klas. Dodaj pierwsza klase aby rozpoczac."
+                   IsVisible="False"
+                   StyleClass="info-label" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

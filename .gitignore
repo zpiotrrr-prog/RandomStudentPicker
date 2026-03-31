@@ -1,0 +1,50 @@
+# 🔧 Build results
+bin/
+obj/
+
+# 🔧 Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# 🔧 Rider / VS Code
+.idea/
+.vscode/
+
+# 🔧 Logs
+*.log
+
+# 🔧 NuGet
+*.nupkg
+packages/
+.nuget/
+
+# 🔧 MAUI / Xamarin
+*.apk
+*.ap_ 
+*.aab
+*.dex
+
+# 🔧 Mac / iOS
+*.app
+*.dSYM
+*.ipa
+
+# 🔧 Android
+*.keystore
+*.jks
+
+# 🔧 Windows
+*.appx
+*.appxbundle
+*.appxupload
+
+# 🔧 Temporary files
+*.tmp
+*.temp
+
+# 🔧 OS files
+.DS_Store
+Thumbs.db
