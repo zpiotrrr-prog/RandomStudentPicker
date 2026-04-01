@@ -37,8 +37,6 @@ namespace RandomStudentPicker.Views
             var random = new Random();
             var drawnStudent = students[random.Next(students.Count)];
 
-            await _fileService.SaveClassesAsync(_allClasses);
-
             DrawnStudentLabel.Text = drawnStudent.FullName;
             StudentNumberLabel.Text = $"Numer: {drawnStudent.Number}";
             ResultFrame.IsVisible = true;

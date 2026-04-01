@@ -83,6 +83,35 @@ namespace RandomStudentPicker.Views
             }
         }
 
+        private async void OnEditStudentClicked(object sender, EventArgs e)
+        {
+            var button = sender as Button;
+            var student = button?.CommandParameter as Student;
+
+            if (student != null)
+            {
+                var newFirstName = await DisplayPromptAsync(
+                    "Edycja",
+                    "Podaj imiê ucznia:",
+                    initialValue: student.FirstName);
+
+                var newLastName = await DisplayPromptAsync(
+                    "Edycja",
+                    "Podaj nazwisko ucznia:",
+                    initialValue: student.LastName);
+
+                if (!string.IsNullOrWhiteSpace(newFirstName) && !string.IsNullOrWhiteSpace(newLastName))
+                {
+                    student.FirstName = newFirstName.Trim();
+                    student.LastName = newLastName.Trim();
+
+                    _schoolClass.UpdateStudentNumbers();
+                    await _fileService.SaveClassesAsync(_allClasses);
+                    LoadStudents();
+                }
+            }
+        }
+
         private async void OnSaveClicked(object sender, EventArgs e)
         {
             await Navigation.PopAsync();

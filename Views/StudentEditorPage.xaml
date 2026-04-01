@@ -46,7 +46,7 @@
                     <CollectionView.ItemTemplate>
                         <DataTemplate>
                             <Frame StyleClass="student-item-card">
-                                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+                                <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="10">
 
                                     <Label Grid.Column="0"
                                            StyleClass="student-number">
@@ -63,6 +63,12 @@
                                            StyleClass="student-name" />
 
                                     <Button Grid.Column="2"
+                                            Text="Edytuj"
+                                            Clicked="OnEditStudentClicked"
+                                            CommandParameter="{Binding .}"
+                                            StyleClass="button-icon" />
+
+                                    <Button Grid.Column="3"
                                             Text="Usun"
                                             Clicked="OnDeleteStudentClicked"
                                             CommandParameter="{Binding .}"
