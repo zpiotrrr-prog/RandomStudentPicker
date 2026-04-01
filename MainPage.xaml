@@ -24,7 +24,7 @@
                 <CollectionView.ItemTemplate>
                     <DataTemplate>
                         <Frame StyleClass="class-card">
-                            <Grid ColumnDefinitions="*,Auto,Auto"
+                            <Grid ColumnDefinitions="*,Auto,Auto,Auto"
                                   ColumnSpacing="10"
                                   RowDefinitions="Auto,Auto">
                                 <Label Grid.Column="0" Grid.Row="0"
@@ -51,6 +51,12 @@
                                         Clicked="OnDrawStudentClicked"
                                         CommandParameter="{Binding .}"
                                         StyleClass="button-draw" />
+
+                                <Button Grid.Column="3" Grid.Row="0" Grid.RowSpan="2"
+                                        Text="Usuń"
+                                        Clicked="OnDeleteClassClicked"
+                                        CommandParameter="{Binding .}"
+                                        StyleClass="button-danger" />
                             </Grid>
                         </Frame>
                     </DataTemplate>

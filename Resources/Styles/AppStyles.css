@@ -95,6 +95,10 @@
 .button-danger {
     background-color: #DC2626; 
     color: white;
+    font-size: 14;
+    border-radius: 8;
+    padding: 8;
+    margin: 2;
 }
 
 .button-draw-main {

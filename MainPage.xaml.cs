@@ -73,5 +73,22 @@ namespace RandomStudentPicker
                 await Navigation.PushAsync(new DrawPage(schoolClass, _fileService, _classes));
             }
         }
+
+        private async void OnDeleteClassClicked(object sender, EventArgs e)
+        {
+            var button = sender as Button;
+            var schoolClass = button?.CommandParameter as SchoolClass;
+
+            if (schoolClass != null)
+            {
+                bool answer = await DisplayAlert("Potwierdzenie", $"Czy na pewno chcesz usunąć klasę {schoolClass.ClassName} i wszystkich jej uczniów?", "Tak", "Nie");
+                if (answer)
+                {
+                    _classes.Remove(schoolClass);
+                    await _fileService.SaveClassesAsync(_classes);
+                    await LoadClassesAsync();
+                }
+            }
+        }
     }
 }

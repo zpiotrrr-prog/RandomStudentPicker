@@ -71,11 +71,15 @@ namespace RandomStudentPicker.Views
 
             if (student != null)
             {
-                _schoolClass.Students.Remove(student);
-                _schoolClass.UpdateStudentNumbers();
-                
-                await _fileService.SaveClassesAsync(_allClasses);
-                LoadStudents();
+                bool answer = await DisplayAlert("Potwierdzenie", $"Czy na pewno chcesz usun¹æ ucznia {student.FullName}?", "Tak", "Nie");
+                if (answer)
+                {
+                    _schoolClass.Students.Remove(student);
+                    _schoolClass.UpdateStudentNumbers();
+                    
+                    await _fileService.SaveClassesAsync(_allClasses);
+                    LoadStudents();
+                }
             }
         }
 

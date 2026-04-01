@@ -17,8 +17,12 @@
             <Button x:Name="DrawButton"
                     Text="LOSUJ UCZNIA"
                     Clicked="OnDrawClicked"
-                    StyleClass="button-draw-main"
+                    BackgroundColor="#0EA5E9"
+                    TextColor="White"
+                    CornerRadius="20"
+                    Margin="0,20,0,30"
                     HeightRequest="80"
+                    FontAttributes="Bold"
                     FontSize="24" />
 
             <Frame x:Name="ResultFrame"
